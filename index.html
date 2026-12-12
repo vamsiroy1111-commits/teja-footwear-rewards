@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teja Footwear - Loyalty Stamp Card</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #111827;
+      --accent-2: #d97706;
+      --border: #e5e7eb;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-text: #92400e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      margin-top: 12px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-stamp {
+      background: var(--accent-2);
+      color: #fff;
+    }
+
+    .btn-redeem {
+      background: #059669;
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .card {
+      margin-top: 18px;
+      border-radius: 16px;
+      padding: 18px;
+      background: linear-gradient(145deg, #1f242d, #12151b);
+      color: #f9fafb;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+
+    .premium-badge-card {
+      background: linear-gradient(135deg, #2b2618, #19160e);
+      border: 1px solid rgba(245, 198, 92, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .premium-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .premium-crown {
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .premium-brand {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #f8dfa0;
+    }
+
+    .premium-sub {
+      font-size: 11px;
+      color: #d4af37;
+      margin-top: 2px;
+    }
+
+    .shoe-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .shoe-badge {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .shoe-badge.filled {
+      background: linear-gradient(145deg, #f6d365, #d4af37);
+      border-color: #ffe89e;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .shoe-svg {
+      width: 62%;
+      height: 62%;
+      fill: none;
+      stroke: #9ca3af;
+      stroke-width: 1.8;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      display: block;
+    }
+
+    .shoe-badge.filled .shoe-svg {
+      fill: #14110a;
+      stroke: #14110a;
+      stroke-width: 1.4;
+    }
+
+    .premium-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #f5d77f;
+    }
+
+    .meta {
+      font-size: 13px;
+      line-height: 1.6;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 18px;
+    }
+
+    .banner {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="brand">TEJA FOOTWEAR</div>
+      <div class="sub">1 Purchase = 1 Stamp &bull; 10 Stamps = 1 Free Item</div>
+    </div>
+
+    <div class="tabs">
+      <button id="tabCustomer" type="button" class="tab-btn active" onclick="switchTab('customer')">Customer Card</button>
+      <button id="tabOwner" type="button" class="tab-btn" onclick="switchTab('owner')">Owner Panel</button>
+    </div>
+
+    <!-- CUSTOMER VIEW -->
+    <div id="customerView">
+      <label for="custPhoneInput">Enter Mobile Number</label>
+      <input id="custPhoneInput" type="tel" placeholder="e.g. 9876543210" />
+      <button id="checkStampsBtn" type="button" class="btn btn-primary">Check My Stamps</button>
+      <div id="custMsg" class="msg"></div>
+
+      <div id="custCard" class="card hidden">
+        <div class="premium-badge-card">
+          <div class="premium-top">
+            <div class="premium-crown">&#128081;</div>
+            <div class="premium-brand-wrap">
+              <div class="premium-brand">TEJA FOOTWEAR</div>
+              <div class="premium-sub">&mdash; Premium Loyalty Card &mdash;</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="stampsGrid" class="shoe-row"></div>
+
+        <div class="premium-footer">
+          <span id="custStampCount">0 / 10 Stamps</span>
+          <span>&#127873; Free Gift</span>
+        </div>
+
+        <div style="margin-top:10px; font-size:12px; opacity:0.85; display:flex; justify-content:space-between;">
+          <span id="custNameDisplay"></span>
+          <span id="custPhoneDisplay"></span>
+        </div>
+
+        <div id="custRewardBanner" class="banner hidden"></div>
+        <div style="margin-top:12px; font-size:12px;">
+          Free Items Redeemed: <strong id="custRedeemedDisplay">0</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER VIEW -->
+    <div id="ownerView" class="hidden">
+      <div id="ownerLoginBox">
+        <label for="ownerPinInput">Enter Owner PIN</label>
+        <input id="ownerPinInput" type="password" placeholder="Enter PIN" />
+        <button id="unlockOwnerBtn" type="button" class="btn btn-primary" onclick="unlockOwnerPanelManual()">Unlock Owner Panel</button>
+        <div id="ownerLoginMsg" class="msg"></div>
+      </div>
+
+      <div id="ownerPanel" class="hidden">
+        <label for="ownPhoneInput">Customer Mobile Number</label>
+        <input id="ownPhoneInput" type="tel" placeholder="e.g. 9876543210" />
+
+        <label for="ownNameInput">Customer Name (Optional for new customer)</label>
+        <input id="ownNameInput" type="text" placeholder="e.g. Ramesh" />
+
+        <button id="loadCustBtn" type="button" class="btn btn-primary">Load / Create Customer</button>
+
+        <div id="ownerCustCard" class="hidden">
+          <div class="meta">
+            <strong>Name:</strong> <span id="ownNameDisplay">-</span><br />
+            <strong>Phone:</strong> <span id="ownPhoneDisplay">-</span><br />
+            <strong>Current Stamps:</strong> <span id="ownStampsDisplay">0</span> / 10<br />
+            <strong>Free Items Given:</strong> <span id="ownRedeemedDisplay">0</span>
+          </div>
+
+          <div id="ownerRewardBanner" class="banner hidden">&#127881; Ready to Redeem 1 Free Item!</div>
+
+          <button id="addStampBtn" type="button" class="btn btn-stamp">+1 Stamp (New Purchase)</button>
+          <button id="redeemBtn" type="button" class="btn btn-redeem" disabled>Redeem Free Item (Requires 10 Stamps)</button>
+        </div>
+
+        <div id="ownerMsg" class="msg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab & PIN Logic -->
+  <script>
+    const OWNER_PANEL_PIN = "6666";
+
+    function switchTab(tab) {
+      const isCust = tab === "customer";
+      document.getElementById("tabCustomer").classList.toggle("active", isCust);
+      document.getElementById("tabOwner").classList.toggle("active", !isCust);
+      document.getElementById("customerView").classList.toggle("hidden", !isCust);
+      document.getElementById("ownerView").classList.toggle("hidden", isCust);
+    }
+
+    function unlockOwnerPanelManual() {
+      const pinVal = document.getElementById("ownerPinInput").value.trim();
+      const msgEl = document.getElementById("ownerLoginMsg");
+      if (pinVal === OWNER_PANEL_PIN) {
+        document.getElementById("ownerLoginBox").classList.add("hidden");
+        document.getElementById("ownerPanel").classList.remove("hidden");
+        msgEl.textContent = "";
+      } else {
+        msgEl.textContent = "Invalid PIN";
+      }
+    }
+  </script>
+
+  <!-- Firebase Module Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      increment,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBRZShhkbwp57HUw6pLiW4t4ccGWu8DvRY",
+      authDomain: "teja-footwear.firebaseapp.com",
+      projectId: "teja-footwear",
+      storageBucket: "teja-footwear.firebasestorage.app",
+      messagingSenderId: "842450174645",
+      appId: "1:842450174645:web:441757c258e91018916562"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const MAX_STAMPS = 10;
+    let activeCustomerPhone = null;
+
+    function normalizePhone(raw) {
+      const digits = (raw || "").replace(/\D/g, "");
+      if (digits.length === 10) return "+91" + digits;
+      if (digits.length === 12 && digits.startsWith("91")) return "+" + digits;
+      return digits ? "+" + digits : "";
+    }
+
+    function renderShoeStamps(stamps) {
+      const grid = document.getElementById("stampsGrid");
+      grid.innerHTML = "";
+      for (let i = 1; i <= MAX_STAMPS; i++) {
+        const filled = i <= stamps;
+        const badge = document.createElement("div");
+        badge.className = "shoe-badge" + (filled ? " filled" : "");
+        badge.innerHTML = `
+          <svg class="shoe-svg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 16c1.5 0 2.5-.8 3.5-2l2.2-2.6c.5-.6 1.3-.7 2-.3l2.1 1.2c1.2.7 2.6.9 4 .9h2.7c1.1 0 2 .9 2 2v1.4H3V16z"/>
+          </svg>
+        `;
+        grid.appendChild(badge);
+      }
+    }
+
+    function renderCustomerCard(data) {
+      const stamps = Number(data.stamps || 0);
+      const redeemed = Number(data.redeemedCount || 0);
+      document.getElementById("custCard").classList.remove("hidden");
+      document.getElementById("custStampCount").textContent = `${stamps} / ${MAX_STAMPS} Stamps`;
+      document.getElementById("custNameDisplay").textContent = data.name || "Customer";
+      document.getElementById("custPhoneDisplay").textContent = data.phone || "";
+      document.getElementById("custRedeemedDisplay").textContent = redeemed;
+      renderShoeStamps(stamps);
+
+      const banner = document.getElementById("custRewardBanner");
+      if (stamps >= MAX_STAMPS) {
+        banner.textContent = "Congratulations! You earned 1 Free Item. Show this card at the counter.";
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function renderOwnerCustomer(data) {
+      const stamps = Number(data.stamps || 0);
+      const redeemed = Number(data.redeemedCount || 0);
+      activeCustomerPhone = data.phone;
+
+      document.getElementById("ownerCustCard").classList.remove("hidden");
+      document.getElementById("ownNameDisplay").textContent = data.name || "Customer";
+      document.getElementById("ownPhoneDisplay").textContent = data.phone;
+      document.getElementById("ownStampsDisplay").textContent = stamps;
+      document.getElementById("ownRedeemedDisplay").textContent = redeemed;
+
+      const rewardBanner = document.getElementById("ownerRewardBanner");
+      const redeemBtn = document.getElementById("redeemBtn");
+      if (stamps >= MAX_STAMPS) {
+        rewardBanner.classList.remove("hidden");
+        redeemBtn.disabled = false;
+      } else {
+        rewardBanner.classList.add("hidden");
+        redeemBtn.disabled = true;
+      }
+    }
+
+    document.getElementById("checkStampsBtn").addEventListener("click", async () => {
+      const phone = normalizePhone(document.getElementById("custPhoneInput").value);
+      const msgEl = document.getElementById("custMsg");
+      if (!phone || phone.length < 13) {
+        msgEl.textContent = "Please enter a valid 10-digit mobile number.";
+        return;
+      }
+      msgEl.textContent = "Checking stamps...";
+      try {
+        const snap = await getDoc(doc(db, "customers", phone));
+        if (!snap.exists()) {
+          document.getElementById("custCard").classList.add("hidden");
+          msgEl.textContent = "No loyalty card found for this number yet.";
+          return;
+        }
+        msgEl.textContent = "";
+        renderCustomerCard(snap.data());
+      } catch (err) {
+        msgEl.textContent = "Error loading stamps: " + err.message;
+      }
+    });
+
+    document.getElementById("loadCustBtn").addEventListener("click", async () => {
+      const phone = normalizePhone(document.getElementById("ownPhoneInput").value);
+      const nameInput = document.getElementById("ownNameInput").value.trim();
+      const msgEl = document.getElementById("ownerMsg");
+
+      if (!phone || phone.length < 13) {
+        msgEl.textContent = "Please enter a valid 10-digit mobile number.";
+        return;
+      }
+
+      msgEl.textContent = "Loading customer...";
+      try {
+        const ref = doc(db, "customers", phone);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const existing = snap.data();
+          if (nameInput && nameInput !== existing.name) {
+            await updateDoc(ref, { name: nameInput, updatedAt: serverTimestamp() });
+            existing.name = nameInput;
+          }
+          msgEl.textContent = "Customer loaded.";
+          renderOwnerCustomer(existing);
+        } else {
+          const newData = {
+            phone,
+            name: nameInput || "Customer",
+            stamps: 0,
+            redeemedCount: 0,
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(ref, newData);
+          msgEl.textContent = "New customer created.";
+          renderOwnerCustomer(newData);
+        }
+      } catch (err) {
+        msgEl.textContent = "Error: " + err.message;
+      }
+    });
+
+    document.getElementById("addStampBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("ownerMsg");
+      if (!activeCustomerPhone) return;
+      msgEl.textContent = "Adding 1 stamp...";
+      try {
+        const ref = doc(db, "customers", activeCustomerPhone);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return;
+        const currentStamps = Number(snap.data().stamps || 0);
+        const nextStamps = Math.min(MAX_STAMPS, currentStamps + 1);
+        await updateDoc(ref, {
+          stamps: nextStamps,
+          updatedAt: serverTimestamp()
+        });
+        const updated = { ...snap.data(), stamps: nextStamps };
+        renderOwnerCustomer(updated);
+        msgEl.textContent = currentStamps >= MAX_STAMPS
+          ? "Already at 10/10 stamps. Redeem free item first."
+          : `Stamp added (${nextStamps}/${MAX_STAMPS}).`;
+      } catch (err) {
+        msgEl.textContent = "Failed to add stamp: " + err.message;
+      }
+    });
+
+    document.getElementById("redeemBtn").addEventListener("click", async () => {
+      const msgEl = document.getElementById("ownerMsg");
+      if (!activeCustomerPhone) return;
+      msgEl.textContent = "Redeeming free item...";
+      try {
+        const ref = doc(db, "customers", activeCustomerPhone);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) return;
+        const currentStamps = Number(snap.data().stamps || 0);
+        if (currentStamps < MAX_STAMPS) {
+          msgEl.textContent = "10 stamps required to redeem.";
+          return;
+        }
+        const remaining = currentStamps - MAX_STAMPS;
+        await updateDoc(ref, {
+          stamps: remaining,
+          redeemedCount: increment(1),
+          updatedAt: serverTimestamp()
+        });
+        const nextRedeemed = Number(snap.data().redeemedCount || 0) + 1;
+        renderOwnerCustomer({ ...snap.data(), stamps: remaining, redeemedCount: nextRedeemed });
+        msgEl.textContent = "Free item redeemed! Stamps reset.";
+      } catch (err) {
+        msgEl.textContent = "Failed to redeem: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
